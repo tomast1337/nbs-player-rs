@@ -175,3 +175,59 @@ find, so they are cited by URL.
   doi     = {10.5334/tismir.111}
 }
 ```
+
+The four papers below were read (Roma and Letz et al. in full; Yi et al. in full from the
+arXiv HTML version; Jangda et al. sections 1-4 only).
+
+- Roma (WAC 2022): new AudioWorklets in JavaScript, C++ (Emscripten) and AssemblyScript,
+  counting how many run before a reference tone glitches. Plain JavaScript holds up well
+  against WebAssembly, and one Wasm call per 128-sample buffer always beats one per sample.
+  The "how many before it glitches" method fits a voice stress test of these modes.
+- Letz, Orlarey, Fober (WWW '18): Faust compiled straight to WebAssembly and wrapped as Web
+  Audio nodes. Outside the browser Wasm DSP runs up to about 66% slower than native C++.
+- Yi, Lazzarini, Costello (WAC 2018): Csound compiled with Emscripten, run in an AudioWorklet
+  with a `ScriptProcessorNode` fallback. Moving off `ScriptProcessorNode` fixed audio breakups
+  under graphics load (reported qualitatively, no numbers).
+- Jangda et al. (USENIX ATC 2019): SPEC CPU in Chrome and Firefox; WebAssembly is 1.55x
+  (Chrome) and 1.45x (Firefox) slower than native on average. No audio or real-time workloads.
+
+```bibtex
+@inproceedings{roma2022audioworklets,
+  title     = {Comparing approaches for new {AudioWorklets}},
+  author    = {Roma, Gerard},
+  booktitle = {Proceedings of the Web Audio Conference (WAC)},
+  address   = {Cannes, France},
+  year      = {2022},
+  doi       = {10.5281/zenodo.6767468}
+}
+
+@inproceedings{letz2018faustwasm,
+  title     = {{FAUST} Domain Specific Audio {DSP} Language Compiled to {WebAssembly}},
+  author    = {Letz, St{\'e}phane and Orlarey, Yann and Fober, Dominique},
+  booktitle = {Companion Proceedings of The Web Conference 2018 (WWW '18 Companion)},
+  address   = {Lyon, France},
+  pages     = {701--709},
+  year      = {2018},
+  doi       = {10.1145/3184558.3185970}
+}
+
+@inproceedings{yi2018waaw,
+  title     = {{WebAssembly AudioWorklet Csound}},
+  author    = {Yi, Steven and Lazzarini, Victor and Costello, Edward},
+  booktitle = {Proceedings of the 4th Web Audio Conference (WAC)},
+  address   = {Berlin, Germany},
+  year      = {2018},
+  eprint    = {1804.11120},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{jangda2019notsofast,
+  title     = {Not So Fast: Analyzing the Performance of {WebAssembly} vs. Native Code},
+  author    = {Jangda, Abhinav and Powers, Bobby and Berger, Emery D. and Guha, Arjun},
+  booktitle = {Proceedings of the 2019 USENIX Annual Technical Conference (USENIX ATC '19)},
+  pages     = {107--120},
+  year      = {2019}
+}
+```
+
+`yi2018waaw` is listed on arXiv as "WAAW Csound"; the title above is the one other papers cite.
