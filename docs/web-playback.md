@@ -120,3 +120,58 @@ in a paper.
 
 Note: the Web Audio spec marks `ScriptProcessorNode` as deprecated in favour of
 `AudioWorklet`; two of the four modes still output through it.
+
+### Related work
+
+Earlier web audio systems close to these modes. Taken from the papers' records and
+abstracts, not from reading them in full. The WAC 2017/2018 papers have no DOI that we could
+find, so they are cited by URL.
+
+- Zbyszynski et al. (WAC 2017): C++ audio code compiled with Emscripten and played through a
+  `ScriptProcessorNode`, the same design as the raylib mode.
+- Roberts (WAC 2017): per-sample audio graphs on a `ScriptProcessorNode`, benchmarked against
+  native Web Audio graphs.
+- Roberts (WAC 2018): moving the same libraries to `AudioWorklet`.
+- Correya et al. (TISMIR 2021): Essentia.js, C++ audio analysis compiled to WebAssembly,
+  benchmarked against native Essentia.
+
+```bibtex
+@inproceedings{zbyszynski2017wora,
+  title     = {Write once run anywhere revisited: machine learning and audio tools in the browser with {C++} and emscripten},
+  author    = {Zbyszynski, Michael and Grierson, Mick and Yee-King, Matthew and Fedden, Leon},
+  booktitle = {Proceedings of the 3rd Web Audio Conference (WAC)},
+  address   = {London, UK},
+  year      = {2017},
+  url       = {https://research.gold.ac.uk/id/eprint/20968}
+}
+
+@inproceedings{roberts2017persample,
+  title     = {Strategies for Per-Sample Processing of Audio Graphs in the Browser},
+  author    = {Roberts, Charles},
+  booktitle = {Proceedings of the 3rd Web Audio Conference (WAC)},
+  address   = {London, UK},
+  pages     = {72},
+  year      = {2017},
+  url       = {https://qmro.qmul.ac.uk/xmlui/handle/123456789/26124}
+}
+
+@inproceedings{roberts2018metaprogramming,
+  title     = {Metaprogramming Strategies for {AudioWorklets}},
+  author    = {Roberts, Charles},
+  booktitle = {Proceedings of the 4th Web Audio Conference (WAC)},
+  address   = {Berlin, Germany},
+  year      = {2018},
+  url       = {https://webaudioconf.github.io/papers/metaprogramming-strategies-for-audioworklets.pdf}
+}
+
+@article{correya2021essentiajs,
+  title   = {Audio and music analysis on the web using {Essentia.js}},
+  author  = {Correya, Albin and Marcos-Fern{\'a}ndez, Jorge and Joglar-Ongay, Luis and Alonso-Jim{\'e}nez, Pablo and Serra, Xavier and Bogdanov, Dmitry},
+  journal = {Transactions of the International Society for Music Information Retrieval},
+  volume  = {4},
+  number  = {1},
+  pages   = {167--181},
+  year    = {2021},
+  doi     = {10.5334/tismir.111}
+}
+```
