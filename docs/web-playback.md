@@ -85,8 +85,10 @@ Update this list when dependencies change.
 | wasm-bindgen / web-sys | 0.2.129 / 0.3.106 | JS bindings, wgpu and canvas modes | https://github.com/rustwasm/wasm-bindgen |
 | Emscripten | 4.0.5 | toolchain, raylib mode | https://emscripten.org |
 
-Platform references (BibTeX written from memory: check authors, pages and venues against
-the ACM Digital Library or Google Scholar before using them in a paper):
+Platform references. DOIs and pages were checked against researchr and the papers' own
+pages; the Emscripten DOI only against Wikipedia, so resolve it once. Author lists marked
+`others` are abbreviated: take the full list from the ACM Digital Library before using them
+in a paper.
 
 ```bibtex
 @misc{webaudio-spec,
@@ -101,14 +103,18 @@ the ACM Digital Library or Google Scholar before using them in a paper):
   title     = {Bringing the Web up to Speed with {WebAssembly}},
   author    = {Haas, Andreas and Rossberg, Andreas and Schuff, Derek L. and Titzer, Ben L. and others},
   booktitle = {Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
-  year      = {2017}
+  pages     = {185--200},
+  year      = {2017},
+  doi       = {10.1145/3062341.3062363}
 }
 
 @inproceedings{zakai2011emscripten,
   title     = {Emscripten: An {LLVM}-to-{JavaScript} Compiler},
   author    = {Zakai, Alon},
   booktitle = {Companion of the ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications (SPLASH/OOPSLA)},
-  year      = {2011}
+  pages     = {301--312},
+  year      = {2011},
+  doi       = {10.1145/2048147.2048224}
 }
 ```
 
