@@ -43,21 +43,14 @@ cargo build --release --target wasm32-unknown-emscripten
 
 `scripts/build-raylib-web.sh` runs the Linux/macOS command above. The built files are no longer committed (CI builds and deploys them), so the page's raylib option 404s until you build once locally.
 
-After building the project, you can run the following command to start a local server and serve the files:
-
-With node.js:
+After building, serve the page and the build outputs with Bun:
 
 ```bash
-npx serve .
+bun scripts/serve.ts        # port 8080, or $PORT
+bun scripts/serve.ts 3000   # custom port
 ```
 
-With python:
-
-```bash
-python3 -m http.server
-```
-
-Then, open your browser the link given by the server.
+Then open <http://localhost:8080> (or your port).
 
 The build uses JSPI rather than Asyncify: rustc links with `-fwasm-exceptions`, which binaryen's Asyncify pass cannot instrument (it aborts in `Asyncify.cpp`). JSPI needs a browser that ships it (Chrome/Edge 137+; check current Firefox and Safari support).
 
