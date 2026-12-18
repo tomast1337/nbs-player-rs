@@ -50,7 +50,7 @@ bun scripts/serve.ts        # port 8080, or $PORT
 bun scripts/serve.ts 3000   # custom port
 ```
 
-Then open <http://localhost:8080> (or your port).
+Then open <http://localhost:8080> (or your port). How the four web builds differ (graphics, audio path, voice limits) is in [docs/web-playback.md](docs/web-playback.md).
 
 The build uses JSPI rather than Asyncify: rustc links with `-fwasm-exceptions`, which binaryen's Asyncify pass cannot instrument (it aborts in `Asyncify.cpp`). JSPI needs a browser that ships it (Chrome/Edge 137+; check current Firefox and Safari support).
 
