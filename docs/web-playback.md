@@ -68,3 +68,49 @@ Used by the other three modes (`crates/nbs-player-core/src/audio/mixer.rs`).
   background tab can delay refills and cause dropouts.
 - wgpu and Canvas share their audio code, which makes them the cleanest pair for isolating
   renderer load.
+
+## References
+
+Versions are the ones in `Cargo.lock` (and the Emscripten SDK used locally and in CI).
+Update this list when dependencies change.
+
+| Library | Version | Role | URL |
+|---|---|---|---|
+| raylib (raylib-sys) | 5.5.0 | graphics + audio, raylib mode | https://github.com/raysan5/raylib |
+| miniaudio | 0.11.x (bundled in raylib) | audio device/mixing, raylib mode | https://github.com/mackron/miniaudio |
+| macroquad / miniquad | 0.4.16 / 0.4.11 | graphics + wasm loader, macroquad mode | https://github.com/not-fl3/macroquad |
+| wgpu | 30.0.1 | graphics, wgpu mode | https://github.com/gfx-rs/wgpu |
+| winit | 0.30.13 | windowing/input, wgpu mode | https://github.com/rust-windowing/winit |
+| cpal | 0.18.2 | audio output, wgpu and canvas modes | https://github.com/RustAudio/cpal |
+| wasm-bindgen / web-sys | 0.2.129 / 0.3.106 | JS bindings, wgpu and canvas modes | https://github.com/rustwasm/wasm-bindgen |
+| Emscripten | 4.0.5 | toolchain, raylib mode | https://emscripten.org |
+
+Platform references (BibTeX written from memory: check authors, pages and venues against
+the ACM Digital Library or Google Scholar before using them in a paper):
+
+```bibtex
+@misc{webaudio-spec,
+  title        = {Web Audio API},
+  author       = {Adenot, Paul and Choi, Hongchan},
+  howpublished = {W3C Recommendation},
+  year         = {2021},
+  url          = {https://www.w3.org/TR/webaudio/}
+}
+
+@inproceedings{haas2017wasm,
+  title     = {Bringing the Web up to Speed with {WebAssembly}},
+  author    = {Haas, Andreas and Rossberg, Andreas and Schuff, Derek L. and Titzer, Ben L. and others},
+  booktitle = {Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  year      = {2017}
+}
+
+@inproceedings{zakai2011emscripten,
+  title     = {Emscripten: An {LLVM}-to-{JavaScript} Compiler},
+  author    = {Zakai, Alon},
+  booktitle = {Companion of the ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications (SPLASH/OOPSLA)},
+  year      = {2011}
+}
+```
+
+Note: the Web Audio spec marks `ScriptProcessorNode` as deprecated in favour of
+`AudioWorklet`; two of the four modes still output through it.
