@@ -69,6 +69,70 @@ Used by the other three modes (`crates/nbs-player-core/src/audio/mixer.rs`).
 - wgpu and Canvas share their audio code, which makes them the cleanest pair for isolating
   renderer load.
 
+## Trade-offs: audio and visuals
+
+What the papers in [References](#references) say about these modes, and what we infer from
+them. Points 1-3 come from the papers; point 4 is the nbsvis draft's own finding; the
+visuals and design sections are our reasoning, not measured.
+
+### What the papers show
+
+1. **Which thread runs the audio matters most.** Choi (ICMC 2018), Yi et al.
+   (`yi2018waaw`) and the nbsvis draft agree: audio on the main thread competes with
+   drawing, and heavy graphics cause breakups. Csound reports that leaving
+   `ScriptProcessorNode` fixed the breakups and also smoothed the animation. All four modes
+   here mix on the main thread (two through `ScriptProcessorNode`, two through cpal, whose
+   refills run on main-thread timers).
+2. **WebAssembly is not automatically faster.** Wasm runs about 1.5x slower than native on
+   average (`jangda2019notsofast`), up to about 66% slower for Faust DSP
+   (`letz2018faustwasm`), and plain JavaScript often matches it inside an AudioWorklet
+   (`roma2022audioworklets`). The real advantage of a Rust mixer is no garbage collector:
+   Roma and Csound both name GC pauses as a glitch source. The core mixer allocates nothing
+   per note; the raylib mode creates a `Sound` per note.
+3. **Process audio in blocks, not samples.** One Wasm call per buffer always beats one per
+   sample (`roma2022audioworklets`). The modes already mix 2048-frame blocks.
+4. **A small buffer alone is not enough.** An AudioWorklet block is 128 frames, about
+   2.7 ms at 48 kHz. nbsvis found a worklet doing all the mixing still underran on dense
+   songs and fixed it by rendering ahead in a Worker. A player has no live input, so extra
+   latency costs nothing: render ahead, keep a big buffer.
+
+### Visuals
+
+No paper compares graphics libraries.
+
+- **While audio stays on the main thread**, drawing time is taken from audio. GPU renderers
+  (wgpu, macroquad) cost the main thread less than Canvas 2D, which draws on the CPU, so
+  Canvas should glitch first on dense songs. wgpu and Canvas share their audio code, so
+  measuring them side by side tests this directly.
+- **Once audio is off the main thread**, the renderer no longer affects audio. Choose on
+  other grounds: wgpu has GPU rendering with a WebGL2 fallback but the largest download;
+  macroquad is smaller, WebGL only; Canvas runs everywhere but draws slowest.
+
+### Best option and its cost
+
+Mix in an AudioWorklet and draw on the GPU (wgpu or macroquad), with the core Rust mixer in
+the worklet. Two ways to get there:
+
+1. **Worker + worklet (the nbsvis design).** A Worker renders ahead into a
+   `SharedArrayBuffer` ring buffer; the worklet only reads it. cpal's `audioworklet` host
+   could do this but needs wasm threads (nightly Rust) and `SharedArrayBuffer`, which needs
+   the COOP/COEP headers. GitHub Pages cannot set them; the usual workaround is a service
+   worker that adds them.
+2. **Sequencer inside the worklet.** The player is playback-only, so the worklet can get the
+   whole song and the mixer at load time and fire notes itself; the main thread only reads
+   the playhead to draw. No shared memory, no special headers, no timer jitter between
+   drawing and audio. The cost: loading Wasm inside a worklet is awkward (Csound called its
+   workaround "a hack" in 2018; browsers have improved since).
+
+| Choice | Gains | Costs |
+|---|---|---|
+| `ScriptProcessorNode` (main thread) | simplest | glitches under graphics load; deprecated |
+| cpal scheduled buffers (main thread) | no deprecated API | same main-thread problem, timer jitter |
+| AudioWorklet alone | off the main thread | 2.7 ms per block, underruns on dense songs |
+| Worker + worklet (nbsvis) | most robust | `SharedArrayBuffer`, special headers, most code |
+| Sequencer in worklet | robust, no headers | Wasm loading in a worklet is awkward |
+| Higher voice cap | fewer dropped notes | more CPU per block |
+
 ## References
 
 Versions are the ones in `Cargo.lock` (and the Emscripten SDK used locally and in CI).
