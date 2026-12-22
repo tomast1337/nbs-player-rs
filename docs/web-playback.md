@@ -4,7 +4,7 @@ The web page (`index.html`) offers four builds of the player. They share the Rus
 (`crates/nbs-player-core`: song parsing, timing, which notes fire each tick, the piano roll)
 and differ in graphics library and audio path.
 
-**None of them uses an AudioWorklet or a Web Worker: all audio work runs on the browser's
+**None of them uses an AudioWorklet or a Web Worker: all audio work runs on the page's
 main thread, alongside rendering.**
 
 | Mode | Target | Graphics | Mixing | Web Audio output | Max voices (web) |
@@ -63,9 +63,9 @@ Used by the other three modes (`crates/nbs-player-core/src/audio/mixer.rs`).
 ## Notes for comparisons
 
 - Voice caps (32 / 64) are compile-time constants. Dense songs lose notes by design (oldest
-  first) rather than stuttering, so "effective voices" measures the cap, not the CPU.
-- Main-thread audio competes with rendering, input and other page work; a busy frame or a
-  background tab can delay refills and cause dropouts.
+  first) rather than stuttering, so counting sounding notes measures the cap, not the CPU.
+- Main-thread audio shares time with rendering, input and other page work; a long frame
+  can delay a refill and cause a dropout.
 - wgpu and Canvas share their audio code, which makes them the cleanest pair for isolating
   renderer load.
 
@@ -119,7 +119,7 @@ and audio. The cost: loading Wasm inside a worklet is awkward (Csound called its
 |---|---|---|
 | `ScriptProcessorNode` (main thread) | simplest | glitches under graphics load; deprecated |
 | cpal scheduled buffers (main thread) | no deprecated API | same main-thread problem, timer jitter |
-| AudioWorklet | off the main thread | 128-frame blocks (about 2.7 ms at 48 kHz) |
+| AudioWorklet | off the main thread | fixed 128-frame blocks, tight per-call budget |
 | Sequencer in worklet | robust, no headers | Wasm loading in a worklet is awkward |
 | Higher voice cap | fewer dropped notes | more CPU per block |
 
